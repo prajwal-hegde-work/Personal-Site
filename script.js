@@ -16,7 +16,6 @@ function initTheme() {
   if (!toggle) return;
 
   const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
@@ -50,20 +49,6 @@ function initTheme() {
       localStorage.setItem('theme', next);
     } catch (e) {
       /* localStorage blocked — silently ignore */
-    }
-  });
-
-  // Follow OS-level changes while the user has no saved choice
-  systemDark.addEventListener('change', (e) => {
-    let saved = null;
-    try {
-      saved = localStorage.getItem('theme');
-    } catch (err) {
-      /* localStorage blocked */
-    }
-    if (saved !== 'dark' && saved !== 'light') {
-      applyTheme(e.matches ? 'dark' : 'light');
-      updateLabel();
     }
   });
 }

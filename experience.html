@@ -5,19 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Browser UI colour, kept in sync with the resolved theme -->
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#121214" />
 
   <!--
     NO-FLASH THEME SCRIPT — runs before first paint.
-    Priority: saved choice > OS preference > light.
+    Priority: saved choice > dark (the default).
   -->
   <script>
     try {
       var _t = localStorage.getItem('theme');
-      if (_t !== 'dark' && _t !== 'light') {
-        _t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark' : 'light';
-      }
+      if (_t !== 'dark' && _t !== 'light') _t = 'dark';
       document.documentElement.setAttribute('data-theme', _t);
       var _m = document.querySelector('meta[name="theme-color"]');
       if (_m) _m.setAttribute('content', _t === 'dark' ? '#121214' : '#FFFFFF');
@@ -170,23 +167,23 @@
 
       <dl class="skills reveal">
         <div class="skill-row">
-          <dt>Analytics &amp; Automation</dt>
+          <dt><span class="skill-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>Analytics &amp; Automation</dt>
           <dd><ul class="tag-list"><li class="tag">AI-Assisted Audit Analytics (client-provided enterprise Claude)</li><li class="tag">Excel VBA Macros</li><li class="tag">Python (basic)</li><li class="tag">JavaScript</li><li class="tag">HTML/CSS</li></ul></dd>
         </div>
         <div class="skill-row">
-          <dt>Finance &amp; Audit</dt>
+          <dt><span class="skill-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>Finance &amp; Audit</dt>
           <dd><ul class="tag-list"><li class="tag">Intercompany Reconciliation</li><li class="tag">Trade Payables</li><li class="tag">Trade Receivables</li><li class="tag">Ageing Analysis</li><li class="tag">Accrual Verification</li><li class="tag">Unrecorded Liabilities</li><li class="tag">MSME Compliance</li><li class="tag">Balance Confirmations</li><li class="tag">Internal Controls (KIC)</li><li class="tag">Procure-to-Pay (P2P)</li></ul></dd>
         </div>
         <div class="skill-row">
-          <dt>Tools &amp; Systems</dt>
+          <dt><span class="skill-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>Tools &amp; Systems</dt>
           <dd><ul class="tag-list"><li class="tag">Microsoft Excel (VBA)</li><li class="tag">MS Office</li><li class="tag">Tally Prime (Certified)</li><li class="tag">BlackLine (client platform)</li><li class="tag">Oracle E-Business Suite (client ERP exposure)</li></ul></dd>
         </div>
         <div class="skill-row">
-          <dt>Academic Knowledge</dt>
+          <dt><span class="skill-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Academic Knowledge</dt>
           <dd><ul class="tag-list"><li class="tag">Ind AS / AS</li><li class="tag">Standards on Auditing</li><li class="tag">Companies Act</li><li class="tag">Income Tax</li><li class="tag">GST</li></ul></dd>
         </div>
         <div class="skill-row">
-          <dt>Strengths</dt>
+          <dt><span class="skill-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Strengths</dt>
           <dd><ul class="tag-list"><li class="tag">Stakeholder Management</li><li class="tag">Analytical Thinking</li><li class="tag">Attention to Detail</li><li class="tag">Process Improvement</li></ul></dd>
         </div>
       </dl>
