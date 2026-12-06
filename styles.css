@@ -944,7 +944,6 @@ main:focus { outline: none; }
 .footer-links { display: flex; gap: 20px; }
 .footer-links a { color: var(--text); text-decoration: none; font-weight: 500; }
 .footer-links a:hover { color: var(--accent); }
-.footer-meta { font-size: 0.875rem; }
 
 @media (max-width: 640px) {
   .footer-inner { flex-direction: column; text-align: center; }
