@@ -5,19 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Browser UI colour, kept in sync with the resolved theme -->
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#121214" />
 
   <!--
     NO-FLASH THEME SCRIPT — runs before first paint.
-    Priority: saved choice > OS preference > light.
+    Priority: saved choice > dark (the default).
   -->
   <script>
     try {
       var _t = localStorage.getItem('theme');
-      if (_t !== 'dark' && _t !== 'light') {
-        _t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark' : 'light';
-      }
+      if (_t !== 'dark' && _t !== 'light') _t = 'dark';
       document.documentElement.setAttribute('data-theme', _t);
       var _m = document.querySelector('meta[name="theme-color"]');
       if (_m) _m.setAttribute('content', _t === 'dark' ? '#121214' : '#FFFFFF');
@@ -176,6 +173,10 @@
       <figure class="hero-photo">
         <img src="assets/Prajwal_Hegde_Profile_Photo.jpg" alt="Portrait of Prajwal Hegde"
              width="800" height="800" fetchpriority="high" />
+        <figcaption class="hero-badge">
+          <span class="hero-badge-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span>
+          <span><strong>CA Intermediate</strong>Both groups, first attempt</span>
+        </figcaption>
       </figure>
     </div>
   </section>
@@ -190,18 +191,22 @@
 
       <div class="stat-grid reveal">
         <div class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
           <strong class="stat-number">₹69&nbsp;Cr</strong>
           <span class="stat-desc">Unrecorded liability identified and reported to management as an audit difference</span>
         </div>
         <div class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
           <strong class="stat-number">200+</strong>
           <span class="stat-desc">Balance confirmations automated with Excel VBA macros</span>
         </div>
         <div class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg></span>
           <strong class="stat-number">₹1,000&nbsp;Cr+</strong>
           <span class="stat-desc">Trade payables and receivables verified: ageing, accruals, disclosures</span>
         </div>
         <div class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></span>
           <strong class="stat-number">3 / 6</strong>
           <span class="stat-desc">Clients / engagements: statutory audits, limited reviews and a group audit</span>
         </div>
@@ -258,37 +263,66 @@
 
       <div class="card-grid reveal">
         <div class="comp-card">
+          <span class="comp-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+          <span class="comp-kicker">Assurance</span>
           <strong class="comp-name">Statutory Audit</strong>
           <span class="comp-desc">Statutory audits, limited reviews and a group audit across manufacturing and services.</span>
         </div>
         <div class="comp-card">
+          <span class="comp-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
+          <span class="comp-kicker">Working capital</span>
           <strong class="comp-name">Payables &amp; Receivables</strong>
           <span class="comp-desc">Ageing analysis, accrual verification, disclosures and MSME compliance.</span>
         </div>
         <div class="comp-card">
+          <span class="comp-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span>
+          <span class="comp-kicker">Group reporting</span>
           <strong class="comp-name">Intercompany Reconciliation</strong>
           <span class="comp-desc">Analytical reconciliations in Excel to clear mismatches between group entities.</span>
         </div>
         <div class="comp-card">
+          <span class="comp-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="comp-kicker">Controls</span>
           <strong class="comp-name">Internal Controls (KIC) &amp; P2P</strong>
           <span class="comp-desc">Control testing and procure-to-pay walkthroughs.</span>
         </div>
         <div class="comp-card">
+          <span class="comp-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <span class="comp-kicker">Automation</span>
           <strong class="comp-name">Excel VBA Automation</strong>
           <span class="comp-desc">Macros that replaced a manual balance-confirmation process.</span>
         </div>
         <div class="comp-card">
+          <span class="comp-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+          <span class="comp-kicker">Analytics</span>
           <strong class="comp-name">AI-Assisted Audit Analytics</strong>
           <span class="comp-desc">Using enterprise Claude (client-provided) to speed up audit analysis.</span>
         </div>
         <div class="comp-card">
+          <span class="comp-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <span class="comp-kicker">Standards</span>
           <strong class="comp-name">Ind AS / AS &amp; SAs</strong>
           <span class="comp-desc">Accounting standards, Standards on Auditing and the Companies Act.</span>
         </div>
         <div class="comp-card">
+          <span class="comp-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+          <span class="comp-kicker">Tax</span>
           <strong class="comp-name">Income Tax &amp; GST</strong>
           <span class="comp-desc">Including GSTR-6A and GSTR-2A/2B cross-checks.</span>
         </div>
+      </div>
+
+      <div class="toolkit reveal">
+        <h3 class="toolkit-title">Tools I work with</h3>
+        <ul class="toolkit-list" role="list">
+          <li class="tool"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Microsoft Excel &amp; VBA</li>
+          <li class="tool"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Tally Prime (certified)</li>
+          <li class="tool"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg>BlackLine (client platform)</li>
+          <li class="tool"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Oracle EBS (client ERP)</li>
+          <li class="tool"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Enterprise Claude (client-provided)</li>
+          <li class="tool"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>Python (basic)</li>
+          <li class="tool"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>MS Office</li>
+        </ul>
       </div>
     </div>
   </section>

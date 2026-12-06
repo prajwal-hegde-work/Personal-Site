@@ -5,19 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Browser UI colour, kept in sync with the resolved theme -->
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#121214" />
 
   <!--
     NO-FLASH THEME SCRIPT — runs before first paint.
-    Priority: saved choice > OS preference > light.
+    Priority: saved choice > dark (the default).
   -->
   <script>
     try {
       var _t = localStorage.getItem('theme');
-      if (_t !== 'dark' && _t !== 'light') {
-        _t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark' : 'light';
-      }
+      if (_t !== 'dark' && _t !== 'light') _t = 'dark';
       document.documentElement.setAttribute('data-theme', _t);
       var _m = document.querySelector('meta[name="theme-color"]');
       if (_m) _m.setAttribute('content', _t === 'dark' ? '#121214' : '#FFFFFF');

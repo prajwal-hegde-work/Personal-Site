@@ -46,7 +46,7 @@ python3 -m http.server 8000
 ### Theming
 
 - Light/dark via `[data-theme]` on `<html>`, with a no-flash inline script in every page's `<head>` (runs before first paint).
-- Priority: saved choice (`localStorage.theme`) → OS preference (`prefers-color-scheme`) → light.
+- Priority: saved choice (`localStorage.theme`) → dark (the default for first-time visitors).
 - The browser UI colour (`meta[name=theme-color]`) is kept in sync with the active theme.
 
 ### Colours
