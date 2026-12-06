@@ -8,8 +8,8 @@ Built with plain HTML, CSS, and JavaScript — no frameworks, no build step. Hos
 
 | File               | Purpose                                                        |
 | ------------------ | -------------------------------------------------------------- |
-| `index.html`       | Home — hero, about, impact highlights, core competencies       |
-| `experience.html`  | Professional experience, education, certifications & awards    |
+| `index.html`       | Home — hero, highlights, about, competencies, photo gallery    |
+| `experience.html`  | Experience, skills, education, certifications & awards         |
 | `contact.html`     | Email / phone / LinkedIn cards + resume download               |
 | `404.html`         | Styled 404 page (served automatically by GitHub Pages)         |
 
@@ -36,11 +36,12 @@ python3 -m http.server 8000
 
 - **Resume:** drop the latest PDF into `assets/Prajwal_Hegde_Resume.pdf` (keep the filename — three pages link to it).
 - **Experience/education changes:** update `experience.html`; the home-page summary, highlights and competency cards live in `index.html`.
+- **Gallery:** photos live in `assets/gallery/` as `name.jpg` (full size, max 1600px) and `name-thumb.jpg` (max 640px). Add a `<li>` to the gallery list in `index.html` with the alt text and caption. Strip EXIF/GPS metadata before committing photos.
 - **Share banner:** `assets/og-banner.png` is the 1200×630 social preview used by Open Graph and Twitter cards. Regenerate it if the headline or dates change.
 
 ## Design system
 
-"**Ledger meets Terminal**" — spreadsheet grid textures, monospace labels (`// section-name`), teal accents, Inter for body copy and JetBrains Mono for the terminal-flavoured elements. All design tokens live as CSS custom properties at the top of `styles.css`.
+"**Clean Corporate**" — white space, a single sans-serif (Inter) at a 17px base size, and a burgundy accent. All design tokens live as CSS custom properties at the top of `styles.css`.
 
 ### Theming
 
@@ -48,15 +49,17 @@ python3 -m http.server 8000
 - Priority: saved choice (`localStorage.theme`) → OS preference (`prefers-color-scheme`) → light.
 - The browser UI colour (`meta[name=theme-color]`) is kept in sync with the active theme.
 
-### Accent colours
+### Colours
 
-- `--accent` — AA-compliant teal used for all accent **text** and filled buttons/bands (≥ 4.5:1 contrast in both themes).
-- `--accent-bright` — brighter teal for **decorative** accents only (bars, rings, avatar fill, underlines), where 3:1 non-text contrast applies.
+- Light: white background, `#1A1A1F` text, `#4B4F58` secondary text, burgundy `#7A1F2B` accent.
+- Dark: `#121214` background, `#F1EFEC` text, soft rose `#E8949F` accent.
+- All text/accent pairs meet WCAG AA contrast in both themes.
 
 ## Accessibility notes
 
 - Skip link to `#main-content`; visible focus styles on `:focus-visible` only.
 - Content revealed on scroll is hidden **only** when JS is running (`html.js` gate) — nothing disappears if JavaScript fails.
 - Mobile menu: `visibility: hidden` when closed (keeps links out of the tab order), Escape/outside-click to close, focus moved in on open and returned to the hamburger on close, Tab trapped within the menu while open.
-- `prefers-reduced-motion` disables the hero animations, reveal transitions, pulsing dot, and smooth scrolling.
+- `prefers-reduced-motion` disables reveal transitions, hover motion and smooth scrolling.
+- Gallery: each thumbnail is a normal link to the full image; with JS it opens in a native `<dialog>` lightbox (arrow keys, Escape, focus returned to the thumbnail).
 - CVAA-checked contrast for text, buttons, tags and labels in both themes.

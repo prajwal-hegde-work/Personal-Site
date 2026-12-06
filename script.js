@@ -1,6 +1,6 @@
 /* ============================================================
    SCRIPT.JS — Prajwal Hegde Personal Profile
-   Handles: theme toggle, mobile nav, scroll-reveal
+   Handles: theme toggle, mobile nav, scroll-reveal, gallery lightbox
    NOTE: The no-flash theme script lives inline in <head> of
          each HTML file. This file wires everything up after
          DOMContentLoaded.
@@ -23,7 +23,7 @@ function initTheme() {
     if (metaThemeColor) {
       metaThemeColor.setAttribute(
         'content',
-        theme === 'dark' ? '#0F1923' : '#F7F7F2'
+        theme === 'dark' ? '#121214' : '#FFFFFF'
       );
     }
   }
@@ -216,10 +216,65 @@ function initScrollReveal() {
 }
 
 /* ----------------------------------------------------------
+   GALLERY LIGHTBOX
+   Progressive enhancement: each thumbnail is a plain link to
+   the full image. With JS (and <dialog> support) it opens in
+   an overlay with previous/next, arrow keys and Escape.
+   ---------------------------------------------------------- */
+function initLightbox() {
+  const dialog = document.querySelector('.lightbox');
+  const links = Array.from(document.querySelectorAll('.gallery-link'));
+  if (!dialog || !links.length || typeof dialog.showModal !== 'function') return;
+
+  const img = dialog.querySelector('img');
+  const caption = dialog.querySelector('figcaption');
+  let index = 0;
+  let opener = null;
+
+  function show(i) {
+    index = (i + links.length) % links.length;
+    const link = links[index];
+    const thumb = link.querySelector('img');
+    img.src = link.getAttribute('href');
+    img.alt = thumb ? thumb.alt : '';
+    caption.textContent = link.dataset.caption || '';
+  }
+
+  links.forEach((link, i) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      opener = link;
+      show(i);
+      dialog.showModal();
+    });
+  });
+
+  dialog.querySelector('.lightbox-prev').addEventListener('click', () => show(index - 1));
+  dialog.querySelector('.lightbox-next').addEventListener('click', () => show(index + 1));
+  dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); show(index - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+  });
+
+  // Click on the backdrop (outside the dialog box) closes it
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener('close', () => {
+    img.removeAttribute('src');
+    if (opener) opener.focus();
+  });
+}
+
+/* ----------------------------------------------------------
    INIT
    ---------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initMobileNav();
   initScrollReveal();
+  initLightbox();
 });
