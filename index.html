@@ -4,35 +4,97 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Browser UI colour, kept in sync with the resolved theme -->
+  <meta name="theme-color" content="#F7F7F2" />
+
   <!--
     NO-FLASH THEME SCRIPT
-    Must run synchronously before any CSS is parsed or painted.
-    Reads localStorage and sets data-theme on <html> immediately.
+    Runs synchronously before CSS is parsed or painted.
+    Priority: saved choice > OS preference > light.
     Wrapped in try/catch so a blocked localStorage never breaks the page.
   -->
   <script>
     try {
       var _t = localStorage.getItem('theme');
-      if (_t === 'dark' || _t === 'light') {
-        document.documentElement.setAttribute('data-theme', _t);
+      if (_t !== 'dark' && _t !== 'light') {
+        _t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark' : 'light';
       }
+      document.documentElement.setAttribute('data-theme', _t);
+      var _m = document.querySelector('meta[name="theme-color"]');
+      if (_m) _m.setAttribute('content', _t === 'dark' ? '#0F1923' : '#F7F7F2');
     } catch (e) {}
   </script>
 
+  <!-- Flag that JS is running: reveal animations only hide content when this class exists -->
+  <script>document.documentElement.classList.add('js');</script>
+
   <!-- Primary meta -->
-  <title>Prajwal Hegde | CA Intermediate &amp; Article Trainee</title>
-  <meta name="description" content="Prajwal Hegde — CA Intermediate (both groups cleared), Article Trainee at S N Dhawan &amp; Co LLP (Forvis Mazars), Bengaluru. Seeking a 12-month CA Industrial Training in Controllership, R2R, Corporate Accounting or FP&A." />
+  <title>Prajwal Hegde | CA Intermediate · Audit Trainee · FP&amp;A</title>
+  <meta name="description" content="Prajwal Hegde — CA Intermediate (both groups, first attempt) and Article Trainee at Forvis Mazars (S N Dhawan &amp; Co LLP), Bengaluru. Statutory audit across manufacturing &amp; services. Seeking a 12-month CA Industrial Training in FP&amp;A / Business Finance from Jan 2027." />
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://prajwal-hegde-work.github.io/Personal-Site/" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
   <!-- Open Graph / sharing -->
   <meta property="og:type"        content="website" />
-  <meta property="og:title"       content="Prajwal Hegde | CA Intermediate &amp; Article Trainee" />
-  <meta property="og:description" content="CA Intermediate (both groups cleared), Article Trainee at S N Dhawan &amp; Co LLP (Forvis Mazars). Seeking CA Industrial Training in Controllership / R2R / Corporate Accounting / FP&amp;A." />
-  <meta property="og:image"       content="assets/Prajwal_Hegde_Profile_Photo.jpg" />
-  <!-- Update og:url with your GitHub Pages URL before publishing -->
-  <meta property="og:url"         content="https://prajwalhegde.github.io/" />
+  <meta property="og:site_name"   content="Prajwal Hegde" />
+  <meta property="og:title"       content="Prajwal Hegde | CA Intermediate · Audit Trainee · FP&amp;A" />
+  <meta property="og:description" content="CA Intermediate (both groups, first attempt), Article Trainee at Forvis Mazars (S N Dhawan &amp; Co LLP). Seeking a 12-month CA Industrial Training in FP&amp;A / Business Finance from Jan 2027." />
+  <meta property="og:url"         content="https://prajwal-hegde-work.github.io/Personal-Site/" />
+  <meta property="og:image"       content="https://prajwal-hegde-work.github.io/Personal-Site/assets/og-banner.png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt"   content="Terminal-style banner: Prajwal Hegde — CA Intermediate, both groups first attempt. Article Trainee, Statutory Audit at Forvis Mazars (S N Dhawan &amp; Co LLP). Targeting FP&amp;A / Business Finance." />
+  <meta property="og:locale"      content="en_IN" />
 
-  <!-- Favicon: "PH" monogram SVG -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <!-- Twitter card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Prajwal Hegde | CA Intermediate · Audit Trainee · FP&amp;A" />
+  <meta name="twitter:description" content="CA Intermediate (both groups, first attempt), Article Trainee at Forvis Mazars. Seeking a 12-month CA Industrial Training in FP&amp;A / Business Finance from Jan 2027." />
+  <meta name="twitter:image"       content="https://prajwal-hegde-work.github.io/Personal-Site/assets/og-banner.png" />
+
+  <!-- Structured data: Person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Prajwal Hegde",
+    "jobTitle": "Article Trainee — Statutory Audit",
+    "description": "CA Intermediate (both groups cleared at first attempt) and audit-trained Article Trainee seeking a 12-month CA Industrial Training in FP&A / Business Finance from January 2027.",
+    "url": "https://prajwal-hegde-work.github.io/Personal-Site/",
+    "image": "https://prajwal-hegde-work.github.io/Personal-Site/assets/Prajwal_Hegde_Profile_Photo.jpg",
+    "email": "mailto:prajwalhegde.work@gmail.com",
+    "telephone": "+91 91483 46947",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "addressCountry": "IN"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Forvis Mazars (S N Dhawan & Co LLP)"
+    },
+    "knowsLanguage": ["English", "Kannada", "Hindi", "Konkani"],
+    "knowsAbout": [
+      "Statutory Audit",
+      "Financial Reporting",
+      "Internal Controls",
+      "Record to Report",
+      "Trade Payables and Receivables",
+      "Excel VBA Automation",
+      "Tally Prime",
+      "GST",
+      "Ind AS"
+    ],
+    "sameAs": ["https://www.linkedin.com/in/prajwal-hegde-work"]
+  }
+  </script>
 
   <!-- Google Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,10 +110,13 @@
 
 <body>
 
+<!-- Skip link for keyboard users -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <!-- =================================================================
-     SHARED HEADER — copy this block identically to every new page.
-     On the active page: add  aria-current="page"  to the matching
-     <a> in BOTH .nav-links and #nav-mobile-menu.
+     SHARED HEADER — identical on every page.
+     On the active page:  aria-current="page"  on the matching <a>
+     in BOTH .nav-links and #nav-mobile-menu.
      ================================================================= -->
 <header class="site-header">
   <div class="container">
@@ -72,7 +137,7 @@
       <!-- Theme toggle + hamburger -->
       <div class="nav-controls">
 
-        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <button class="theme-toggle" type="button" aria-label="Switch theme">
           <!-- Moon icon: visible in light mode -->
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none"
                stroke="currentColor" stroke-width="2"
@@ -123,7 +188,7 @@
 <!-- ================================================================= END SHARED HEADER -->
 
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 
   <!-- ============================================================
        HERO
@@ -138,8 +203,8 @@
 
         <p class="hero-tagline">
           <span class="prompt" aria-hidden="true">//&nbsp;</span>CA
-          Intermediate&nbsp;|&nbsp;Article Trainee, Statutory
-          Audit&nbsp;|&nbsp;Bengaluru
+          Intermediate&nbsp;(Both Groups)&nbsp;|&nbsp;Article Trainee,
+          Forvis Mazars&nbsp;|&nbsp;Targeting FP&amp;A
         </p>
 
         <div class="hero-actions">
@@ -182,7 +247,7 @@
     <div class="container">
       <div class="strip-inner">
         <span class="availability-dot" aria-hidden="true"></span>
-        Available for CA Industrial Training&ensp;&mdash;&ensp;Articleship ends Jan&nbsp;2028
+        Available for CA Industrial Training&ensp;&mdash;&ensp;from Jan&nbsp;2027
       </div>
     </div>
   </div>
@@ -202,7 +267,7 @@
         <div class="avatar-wrap reveal">
           <!--
             The .avatar container shows "PH" initials by default.
-            When photo.jpg loads, the <img> sits on top (z-index: 2)
+            When the photo loads, the <img> sits on top (z-index: 2)
             and covers the initials automatically — no JS required.
             onerror hides any broken-image icon if the file is absent.
           -->
@@ -211,6 +276,7 @@
             <img
               src="assets/Prajwal_Hegde_Profile_Photo.jpg"
               alt="Prajwal Hegde"
+              width="400" height="400"
               onerror="this.style.display='none'"
             />
           </div>
@@ -222,34 +288,80 @@
           <h2 id="about-heading" class="section-title reveal">About Prajwal</h2>
 
           <p class="reveal reveal-d1">
-            Prajwal is a CA Intermediate — both groups cleared — currently completing his
-            articleship at <strong>S&nbsp;N Dhawan &amp; Co&nbsp;LLP (Forvis Mazars)</strong>,
-            Bengaluru. His day-to-day work in statutory audit spans audit documentation,
-            financial record review, and engagement workflow support across varied client sectors.
+            Prajwal is a CA Intermediate — <strong>both groups cleared at first
+            attempt</strong> — currently completing his articleship at
+            <strong>Forvis Mazars (S&nbsp;N Dhawan &amp; Co&nbsp;LLP)</strong>,
+            Bengaluru. His statutory-audit work spans 3 clients and 6 engagements
+            across listed and unlisted manufacturing and services clients, with a
+            focus on payables, receivables, reconciliations and accruals.
           </p>
 
           <p class="reveal reveal-d2">
-            These engagements have built a working foundation in financial reporting frameworks,
-            internal controls, and the record-to-report cycle — the same competencies that
-            underpin Controllership, Corporate Accounting, and FP&amp;A roles in industry.
+            Alongside audit, he builds tooling: he automated <strong>200+ balance
+            confirmations with Excel&nbsp;VBA</strong>, identified a
+            <strong>₹69&nbsp;Cr unrecorded liability</strong> through GSTR
+            cross-checks, and verified <strong>₹1,000&nbsp;Cr+ of trade payables
+            and receivables</strong> — working daily with client finance teams and
+            using AI-assisted audit analytics to move faster.
           </p>
 
           <p class="reveal reveal-d3">
-            He is actively seeking a <strong>12-month CA Industrial Training</strong> placement
-            in Controllership, Record to Report, Corporate Accounting, or FP&amp;A, where he
-            can apply and deepen this foundation in a structured corporate environment.
+            He is now targeting a <strong>12-month CA Industrial Training</strong>
+            in FP&amp;A / Business Finance with analytics, starting
+            <strong>January&nbsp;2027</strong> — where he can bring audit rigor and
+            an automation mindset to planning, reporting and decision support.
           </p>
 
           <div class="about-tags reveal reveal-d4" aria-label="Qualifications">
-            <span class="tag">CA Intermediate — Both Groups Cleared</span>
+            <span class="tag">CA Inter — Both Groups, First Attempt</span>
             <span class="tag">ICITSS Completed</span>
-            <span class="tag">Article Trainee</span>
-            <span class="tag">Statutory Audit</span>
+            <span class="tag">Article Trainee — Statutory Audit</span>
+            <span class="tag">Targeting FP&amp;A / Business Finance</span>
           </div>
 
         </div><!-- /about-text -->
 
       </div><!-- /about-grid -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       HIGHLIGHTS — numbers from the resume
+       ============================================================ -->
+  <section class="section section-highlights" id="highlights" aria-labelledby="highlights-heading">
+    <div class="container">
+
+      <span class="section-label" aria-hidden="true">// highlights</span>
+      <h2 id="highlights-heading" class="section-title reveal">Audit Work, In Numbers</h2>
+
+      <div class="stat-grid">
+
+        <div class="stat-card reveal reveal-d1">
+          <span class="stat-label" aria-hidden="true">// finding</span>
+          <strong class="stat-number">₹69&nbsp;Cr</strong>
+          <span class="stat-desc">unrecorded liability identified and reported as an audit difference</span>
+        </div>
+
+        <div class="stat-card reveal reveal-d2">
+          <span class="stat-label" aria-hidden="true">// automation</span>
+          <strong class="stat-number">200+</strong>
+          <span class="stat-desc">balance confirmations automated with Excel VBA macros</span>
+        </div>
+
+        <div class="stat-card reveal reveal-d3">
+          <span class="stat-label" aria-hidden="true">// verified</span>
+          <strong class="stat-number">₹1,000&nbsp;Cr+</strong>
+          <span class="stat-desc">trade payables &amp; receivables tested — ageing, accruals, disclosures</span>
+        </div>
+
+        <div class="stat-card reveal reveal-d4">
+          <span class="stat-label" aria-hidden="true">// scope</span>
+          <strong class="stat-number">3&thinsp;/&thinsp;6</strong>
+          <span class="stat-desc">clients / engagements — statutory audits, limited reviews, group audit</span>
+        </div>
+
+      </div><!-- /stat-grid -->
     </div>
   </section>
 
@@ -272,12 +384,12 @@
 
         <div class="comp-card reveal reveal-d2">
           <span class="comp-label">// reporting</span>
-          <strong class="comp-name">Financial Reporting</strong>
+          <strong class="comp-name">Ind AS &amp; AS Reporting</strong>
         </div>
 
         <div class="comp-card reveal reveal-d3">
           <span class="comp-label">// controls</span>
-          <strong class="comp-name">Internal Controls</strong>
+          <strong class="comp-name">Internal Controls (KIC)</strong>
         </div>
 
         <div class="comp-card reveal reveal-d4">
@@ -287,22 +399,22 @@
 
         <div class="comp-card reveal reveal-d5">
           <span class="comp-label">// excel</span>
-          <strong class="comp-name">MS Excel</strong>
+          <strong class="comp-name">Excel VBA Automation</strong>
         </div>
 
         <div class="comp-card reveal reveal-d6">
-          <span class="comp-label">// accounting</span>
-          <strong class="comp-name">Tally Prime</strong>
+          <span class="comp-label">// tally</span>
+          <strong class="comp-name">Tally Prime (Certified)</strong>
         </div>
 
         <div class="comp-card reveal reveal-d7">
-          <span class="comp-label">// indirect-tax</span>
-          <strong class="comp-name">GST</strong>
+          <span class="comp-label">// tax</span>
+          <strong class="comp-name">GST &amp; Direct Tax</strong>
         </div>
 
         <div class="comp-card reveal reveal-d8">
-          <span class="comp-label">// direct-tax</span>
-          <strong class="comp-name">Direct Tax Concepts</strong>
+          <span class="comp-label">// erp</span>
+          <strong class="comp-name">Oracle EBS · BlackLine</strong>
         </div>
 
       </div><!-- /comp-grid -->
@@ -313,7 +425,7 @@
 
 
 <!-- =================================================================
-     SHARED FOOTER — copy this block identically to every new page.
+     SHARED FOOTER — identical on every page.
      ================================================================= -->
 <footer class="site-footer">
   <div class="container">
@@ -332,6 +444,11 @@
           href="mailto:prajwalhegde.work@gmail.com"
           aria-label="Send Prajwal an email"
         >Email</a>
+        <a
+          href="assets/Prajwal_Hegde_Resume.pdf"
+          download
+          aria-label="Download Prajwal Hegde's resume as a PDF"
+        >Resume</a>
       </nav>
 
       <p class="footer-meta">Plain HTML. No frameworks.</p>
