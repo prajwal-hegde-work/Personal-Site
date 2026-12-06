@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Browser UI colour, kept in sync with the resolved theme -->
+  <meta name="theme-color" content="#F7F7F2" />
+
+  <!--
+    NO-FLASH THEME SCRIPT
+    Runs synchronously before CSS is parsed or painted.
+    Priority: saved choice > OS preference > light.
+    Wrapped in try/catch so a blocked localStorage never breaks the page.
+  -->
+  <script>
+    try {
+      var _t = localStorage.getItem('theme');
+      if (_t !== 'dark' && _t !== 'light') {
+        _t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', _t);
+      var _m = document.querySelector('meta[name="theme-color"]');
+      if (_m) _m.setAttribute('content', _t === 'dark' ? '#0F1923' : '#F7F7F2');
+    } catch (e) {}
+  </script>
+
+  <!-- Flag that JS is running: reveal animations only hide content when this class exists -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Primary meta -->
+  <title>Experience &amp; Education | Prajwal Hegde</title>
+  <meta name="description" content="Prajwal Hegde's experience: Article Trainee, Statutory Audit at Forvis Mazars (S N Dhawan & Co LLP) — statutory audits, limited reviews and group audits. CA Intermediate (both groups, first attempt), ICAI." />
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://prajwal-hegde-work.github.io/Personal-Site/experience.html" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <!-- Open Graph / sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="Prajwal Hegde" />
+  <meta property="og:title"       content="Experience &amp; Education | Prajwal Hegde" />
+  <meta property="og:description" content="Article Trainee, Statutory Audit at Forvis Mazars (S N Dhawan & Co LLP). CA Intermediate — both groups cleared at first attempt. Seeking a 12-month CA Industrial Training in FP&amp;A from Jan 2027." />
+  <meta property="og:url"         content="https://prajwal-hegde-work.github.io/Personal-Site/experience.html" />
+  <meta property="og:image"       content="https://prajwal-hegde-work.github.io/Personal-Site/assets/og-banner.png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt"   content="Terminal-style banner: Prajwal Hegde — CA Intermediate, both groups first attempt. Article Trainee, Statutory Audit at Forvis Mazars (S N Dhawan & Co LLP). Targeting FP&amp;A / Business Finance." />
+  <meta property="og:locale"      content="en_IN" />
+
+  <!-- Twitter card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Experience &amp; Education | Prajwal Hegde" />
+  <meta name="twitter:description" content="Article Trainee, Statutory Audit at Forvis Mazars (S N Dhawan & Co LLP). CA Intermediate — both groups cleared at first attempt." />
+  <meta name="twitter:image"       content="https://prajwal-hegde-work.github.io/Personal-Site/assets/og-banner.png" />
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<!-- Skip link for keyboard users -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- =================================================================
+     SHARED HEADER — identical on every page.
+     ================================================================= -->
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner" aria-label="Main navigation">
+
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo" aria-label="Prajwal Hegde — Home">
+        <span class="nav-logo-bracket">[</span>PH<span class="nav-logo-bracket">]</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links" role="list">
+        <li><a href="index.html"       >home</a></li>
+        <li><a href="experience.html"  aria-current="page">experience</a></li>
+        <li><a href="contact.html"                  >contact</a></li>
+      </ul>
+
+      <!-- Theme toggle + hamburger -->
+      <div class="nav-controls">
+
+        <button class="theme-toggle" type="button" aria-label="Switch theme">
+          <!-- Moon icon: visible in light mode -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <!-- Sun icon: visible in dark mode -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2"     x2="12" y2="6"    />
+            <line x1="12" y1="18"    x2="12" y2="22"   />
+            <line x1="4.93" y1="4.93"  x2="7.76" y2="7.76" />
+            <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/>
+            <line x1="2"  y1="12"    x2="6"  y2="12"   />
+            <line x1="18" y1="12"    x2="22" y2="12"   />
+            <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/>
+            <line x1="16.24" y1="7.76"  x2="19.07" y2="4.93"/>
+          </svg>
+        </button>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-mobile-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div><!-- /nav-controls -->
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile slide-in menu (outside .container so it spans full width) -->
+<nav id="nav-mobile-menu" class="nav-mobile-menu" aria-label="Mobile navigation">
+  <a href="index.html"       >home</a>
+  <a href="experience.html"  aria-current="page">experience</a>
+  <a href="contact.html"                  >contact</a>
+</nav>
+<!-- ================================================================= END SHARED HEADER -->
+
+
+<main id="main-content" tabindex="-1">
+
+  <!-- ============================================================
+       PAGE HEADER
+       ============================================================ -->
+  <section class="page-hero" aria-label="Page introduction">
+    <div class="container">
+      <p class="hero-eyebrow">// experience</p>
+      <h1 class="page-title">Where I've Worked<br />&amp; What I've Learned</h1>
+      <p class="page-lede">
+        Statutory audit at Forvis Mazars (S&nbsp;N Dhawan &amp; Co&nbsp;LLP) —
+        3 clients, 6 engagements across manufacturing and services.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PROFESSIONAL EXPERIENCE
+       ============================================================ -->
+  <section class="section section-experience" id="experience" aria-labelledby="xp-heading">
+    <div class="container">
+
+      <span class="section-label" aria-hidden="true">// professional experience</span>
+      <h2 id="xp-heading" class="section-title reveal">Professional Experience</h2>
+
+      <article class="xp-item reveal">
+        <header class="xp-head">
+          <h3 class="xp-role">Article Trainee, Statutory Audit</h3>
+          <span class="xp-dates">Jan 2026 — Present</span>
+        </header>
+        <p class="xp-org">
+          Forvis Mazars (S&nbsp;N Dhawan &amp; Co&nbsp;LLP)
+          <span class="xp-loc" aria-hidden="true">· Bengaluru</span>
+        </p>
+
+        <p class="xp-summary">
+          3 clients, 6 engagements — 3 statutory audits, 2 limited reviews, 1 group
+          audit — across listed and unlisted manufacturing and services clients;
+          audit team grew from 8–10 to ~20 members.
+        </p>
+
+        <ul class="xp-list" role="list">
+          <li>
+            Identified a <strong>₹69&nbsp;Cr unrecorded liability</strong> in disputed
+            trade payables by reviewing legal documents and cross-checking GSTR-6A
+            and GSTR-2A/2B; communicated it to management as an audit difference.
+          </li>
+          <li>
+            Automated <strong>200+ debtor, creditor and intercompany balance
+            confirmations</strong> with Excel VBA macros, replacing a manual process
+            to improve accuracy and turnaround.
+          </li>
+          <li>
+            Verified <strong>₹1,000&nbsp;Cr+ of trade payables and receivables</strong>:
+            ageing analysis, accrual verification, disclosure checks and MSME
+            interest / payables compliance.
+          </li>
+          <li>
+            Performed analytical intercompany receivable / payable reconciliations
+            in Excel to identify and clear mismatches between group entities.
+          </li>
+          <li>
+            Led a <strong>Key Internal Controls (KIC) test</strong> for a group audit
+            on the strength of stakeholder rapport; performed control testing and
+            P2P walkthroughs.
+          </li>
+          <li>
+            Made regular plant and corporate-office visits; worked daily with client
+            finance teams for queries and process understanding.
+          </li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       EDUCATION
+       ============================================================ -->
+  <section class="section section-education" id="education" aria-labelledby="edu-heading">
+    <div class="container">
+
+      <span class="section-label" aria-hidden="true">// education</span>
+      <h2 id="edu-heading" class="section-title reveal">Education</h2>
+
+      <div class="edu-list">
+
+        <article class="edu-item reveal reveal-d1">
+          <header class="xp-head">
+            <h3 class="xp-role">CA Intermediate — ICAI</h3>
+            <span class="xp-dates">May 2025 — Sep 2025</span>
+          </header>
+          <p class="edu-detail">
+            <strong>Both groups cleared at first attempt.</strong>
+            Group&nbsp;2 (Sep&nbsp;2025): 61%, exemption in Cost &amp; Management
+            Accounting · Group&nbsp;1 (May&nbsp;2025): 50%. ICITSS completed.
+          </p>
+        </article>
+
+        <article class="edu-item reveal reveal-d2">
+          <header class="xp-head">
+            <h3 class="xp-role">CA Foundation — ICAI</h3>
+            <span class="xp-dates">Jun 2024</span>
+          </header>
+          <p class="edu-detail">
+            59.50% — exemption in Business Laws &amp; Economics.
+          </p>
+        </article>
+
+        <article class="edu-item reveal reveal-d3">
+          <header class="xp-head">
+            <h3 class="xp-role">Class XII — Central Commerce College</h3>
+            <span class="xp-dates">Mar 2024</span>
+          </header>
+          <p class="edu-detail">
+            98.33% — 100/100 in Accountancy and Economics.
+          </p>
+        </article>
+
+        <article class="edu-item reveal reveal-d4">
+          <header class="xp-head">
+            <h3 class="xp-role">Class X — CKS High School</h3>
+            <span class="xp-dates">Apr 2022</span>
+          </header>
+          <p class="edu-detail">
+            99.04%.
+          </p>
+        </article>
+
+      </div><!-- /edu-list -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CERTIFICATIONS & ACHIEVEMENTS
+       ============================================================ -->
+  <section class="section section-certs" id="certifications" aria-labelledby="cert-heading">
+    <div class="container">
+
+      <span class="section-label" aria-hidden="true">// certifications</span>
+      <h2 id="cert-heading" class="section-title reveal">Certifications &amp; Achievements</h2>
+
+      <div class="cert-grid">
+
+        <div class="cert-card reveal reveal-d1">
+          <span class="comp-label" aria-hidden="true">// certification</span>
+          <strong class="comp-name">Tally Prime Level 1</strong>
+          <span class="cert-meta">Tally Education · Dec 2023</span>
+        </div>
+
+        <div class="cert-card reveal reveal-d2">
+          <span class="comp-label" aria-hidden="true">// award</span>
+          <strong class="comp-name">Best Manager Award</strong>
+          <span class="cert-meta">First place, college fest — leadership &amp; decision-making</span>
+        </div>
+
+        <div class="cert-card reveal reveal-d3">
+          <span class="comp-label" aria-hidden="true">// award</span>
+          <strong class="comp-name">Start-up Pitch Winner</strong>
+          <span class="cert-meta">First place, inter-college event — two consecutive years</span>
+        </div>
+
+      </div><!-- /cert-grid -->
+
+      <div class="cert-languages reveal reveal-d4">
+        <span class="comp-label" aria-hidden="true">// languages</span>
+        <p class="cert-meta">English · Kannada · Hindi · Konkani</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+
+<!-- =================================================================
+     SHARED FOOTER — identical on every page.
+     ================================================================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+
+      <p class="footer-copy">&copy; 2026 Prajwal Hegde</p>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a
+          href="https://www.linkedin.com/in/prajwal-hegde-work"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Prajwal Hegde on LinkedIn (opens in new tab)"
+        >LinkedIn</a>
+        <a
+          href="mailto:prajwalhegde.work@gmail.com"
+          aria-label="Send Prajwal an email"
+        >Email</a>
+        <a
+          href="assets/Prajwal_Hegde_Resume.pdf"
+          download
+          aria-label="Download Prajwal Hegde's resume as a PDF"
+        >Resume</a>
+      </nav>
+
+      <p class="footer-meta">Plain HTML. No frameworks.</p>
+
+    </div>
+  </div>
+</footer>
+<!-- ================================================================= END SHARED FOOTER -->
+
+
+<script src="script.js"></script>
+</body>
+</html>

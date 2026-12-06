@@ -15,6 +15,19 @@ function initTheme() {
   const toggle = document.querySelector('.theme-toggle');
   if (!toggle) return;
 
+  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute(
+        'content',
+        theme === 'dark' ? '#0F1923' : '#F7F7F2'
+      );
+    }
+  }
+
   function updateLabel() {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     toggle.setAttribute(
@@ -30,13 +43,27 @@ function initTheme() {
     const isDark = html.getAttribute('data-theme') === 'dark';
     const next  = isDark ? 'light' : 'dark';
 
-    html.setAttribute('data-theme', next);
+    applyTheme(next);
     updateLabel();
 
     try {
       localStorage.setItem('theme', next);
     } catch (e) {
       /* localStorage blocked — silently ignore */
+    }
+  });
+
+  // Follow OS-level changes while the user has no saved choice
+  systemDark.addEventListener('change', (e) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (err) {
+      /* localStorage blocked */
+    }
+    if (saved !== 'dark' && saved !== 'light') {
+      applyTheme(e.matches ? 'dark' : 'light');
+      updateLabel();
     }
   });
 }
@@ -48,6 +75,19 @@ function initMobileNav() {
   const hamburger = document.querySelector('.nav-toggle');
   const mobileMenu = document.getElementById('nav-mobile-menu');
   if (!hamburger || !mobileMenu) return;
+
+  function focusables() {
+    // Header controls + menu links — the whole keyboard-reachable
+    // surface while the overlay is open.
+    const toggleBtn = document.querySelector('.theme-toggle');
+    const items = [];
+    if (toggleBtn) items.push(toggleBtn);
+    items.push(hamburger);
+    mobileMenu
+      .querySelectorAll('a[href]')
+      .forEach((a) => items.push(a));
+    return items;
+  }
 
   function openMenu() {
     hamburger.setAttribute('aria-expanded', 'true');
@@ -80,6 +120,35 @@ function initMobileNav() {
     }
   });
 
+  // Focus trap: Tab cycles through header controls + menu links only
+  document.addEventListener('keydown', (e) => {
+    if (
+      e.key !== 'Tab' ||
+      hamburger.getAttribute('aria-expanded') !== 'true'
+    ) {
+      return;
+    }
+
+    const items = focusables();
+    if (!items.length) return;
+
+    const currentIndex = items.indexOf(document.activeElement);
+
+    if (e.shiftKey) {
+      // Shift+Tab from the first item (or outside) → wrap to last
+      if (currentIndex <= 0) {
+        e.preventDefault();
+        items[items.length - 1].focus();
+      }
+    } else {
+      // Tab from the last item (or outside) → wrap to first
+      if (currentIndex === -1 || currentIndex >= items.length - 1) {
+        e.preventDefault();
+        items[0].focus();
+      }
+    }
+  });
+
   // Close on tap outside menu/hamburger
   document.addEventListener('click', (e) => {
     if (
@@ -107,7 +176,9 @@ function initMobileNav() {
 /* ----------------------------------------------------------
    SCROLL REVEAL
    Uses IntersectionObserver; respects prefers-reduced-motion.
-   CSS sets the initial hidden state; this adds .is-visible.
+   CSS applies the hidden state ONLY when the <html> element
+   has the .js class (set inline in <head>), so content is
+   never lost when JavaScript doesn't run.
    ---------------------------------------------------------- */
 function initScrollReveal() {
   // If the user prefers reduced motion, the CSS already shows
