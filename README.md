@@ -1,4 +1,4 @@
-# Personal-Site
+# hegde.me
 
 Personal resume and CV website for **Prajwal Hegde** — CA Intermediate (both groups, first attempt) and Article Trainee (Statutory Audit) at Forvis Mazars (S N Dhawan & Co LLP), Bengaluru. Currently targeting a 12-month CA Industrial Training in FP&A / Business Finance from January 2027.
 
@@ -28,7 +28,7 @@ python3 -m http.server 8000
 
 1. Push to `main`.
 2. Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
-3. Done — the site is served at `https://prajwal-hegde-work.github.io/Personal-Site/`.
+3. Done — the site is served at `https://prajwal-hegde-work.github.io/hegde.me/`.
 
 `.nojekyll` is included, so Pages serves files as-is without Jekyll processing.
 
